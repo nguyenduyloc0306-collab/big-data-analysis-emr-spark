@@ -1,0 +1,367 @@
+---
+Metadata:
+  AWSToolsMetrics:
+    IaC_Generator: "arn:aws:cloudformation:us-east-1:932250577438:generatedTemplate/9f5efed7-0cce-4877-928a-f6c3723b883b"
+Resources:
+  S3BucketEmrsparkbigdata932250577438:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::S3::Bucket"
+    DeletionPolicy: "Retain"
+    Properties:
+      AbacStatus: "Disabled"
+      PublicAccessBlockConfiguration:
+        RestrictPublicBuckets: true
+        IgnorePublicAcls: true
+        BlockPublicPolicy: true
+        BlockPublicAcls: true
+      BucketName: "emr-spark-bigdata-9322-5057-7438"
+      OwnershipControls:
+        Rules:
+        - ObjectOwnership: "BucketOwnerEnforced"
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+        - BucketKeyEnabled: true
+          BlockedEncryptionTypes:
+            EncryptionType:
+            - "SSE-C"
+          ServerSideEncryptionByDefault:
+            SSEAlgorithm: "AES256"
+      DefaultStorageClass: "STANDARD"
+      Tags:
+      - Value: "emr-spark-bigdata"
+        Key: "Project"
+      - Value: "lab"
+        Key: "Environment"
+      - Value: "Loc"
+        Key: "Owner"
+  EC2VPCGatewayAttachmentIGW:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VPCGatewayAttachment"
+    DeletionPolicy: "Retain"
+    Properties:
+      InternetGatewayId: "igw-065b5643da6fc36ef"
+      VpcId: "vpc-05541b5346b103f5b"
+  EC2Subnet:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Subnet"
+    DeletionPolicy: "Retain"
+    Properties:
+      MapPublicIpOnLaunch: true
+      EnableDns64: false
+      VpcId: "vpc-05541b5346b103f5b"
+      AvailabilityZoneId: "use1-az6"
+      PrivateDnsNameOptionsOnLaunch:
+        EnableResourceNameDnsARecord: false
+        HostnameType: "ip-name"
+        EnableResourceNameDnsAAAARecord: false
+      AvailabilityZone: "us-east-1a"
+      CidrBlock: "10.0.1.0/24"
+      Ipv6Native: false
+      Tags:
+      - Value: "emr-spark-bigdata-subnet-public1-us-east-1a"
+        Key: "Name"
+      - Value: "emr-spark-bigdata"
+        Key: "Project"
+      - Value: "Loc"
+        Key: "Owner"
+      - Value: "true"
+        Key: "for-use-with-amazon-emr-managed-policies"
+      - Value: "lab"
+        Key: "Environment"
+  EC2DHCPOptions:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::DHCPOptions"
+    DeletionPolicy: "Retain"
+    Properties:
+      DomainName: "ec2.internal"
+      DomainNameServers:
+      - "AmazonProvidedDNS"
+      Tags: []
+  EC2Route:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Route"
+    DeletionPolicy: "Retain"
+    Properties:
+      RouteTableId: "rtb-0509e7cee14fcad7d"
+      DestinationCidrBlock: "10.0.0.0/16"
+      GatewayId: "local"
+      VpcEndpointId: "local"
+  EC2RouteWx:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Route"
+    DeletionPolicy: "Retain"
+    Properties:
+      RouteTableId: "rtb-0afd935326a94102d"
+      DestinationCidrBlock: "10.0.0.0/16"
+      GatewayId: "local"
+      VpcEndpointId: "local"
+  EC2SecurityGroup:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "Master group for Elastic MapReduce created on 2026-12-23T23:18:28.404Z"
+      GroupName: "ElasticMapReduce-master"
+      VpcId: "vpc-05541b5346b103f5b"
+      SecurityGroupIngress:
+      - IpProtocol: "tcp"
+        FromPort: 0
+        SourceSecurityGroupId: "sg-00b8d10ca364f170c"
+        ToPort: 65535
+        SourceSecurityGroupOwnerId: "932250577438"
+      - IpProtocol: "tcp"
+        FromPort: 0
+        SourceSecurityGroupId: "sg-01e1174b725a37d12"
+        ToPort: 65535
+        SourceSecurityGroupOwnerId: "932250577438"
+      - IpProtocol: "tcp"
+        FromPort: 8443
+        ToPort: 8443
+        SourcePrefixListId: "pl-f8bd5e91"
+      - IpProtocol: "udp"
+        FromPort: 0
+        SourceSecurityGroupId: "sg-01e1174b725a37d12"
+        ToPort: 65535
+        SourceSecurityGroupOwnerId: "932250577438"
+      - IpProtocol: "udp"
+        FromPort: 0
+        SourceSecurityGroupId: "sg-00b8d10ca364f170c"
+        ToPort: 65535
+        SourceSecurityGroupOwnerId: "932250577438"
+      - IpProtocol: "icmp"
+        FromPort: -1
+        SourceSecurityGroupId: "sg-00b8d10ca364f170c"
+        ToPort: -1
+        SourceSecurityGroupOwnerId: "932250577438"
+      - IpProtocol: "icmp"
+        FromPort: -1
+        SourceSecurityGroupId: "sg-01e1174b725a37d12"
+        ToPort: -1
+        SourceSecurityGroupOwnerId: "932250577438"
+      SecurityGroupEgress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "-1"
+      Tags:
+      - Value: "true"
+        Key: "for-use-with-amazon-emr-managed-policies"
+  EC2SubnetNetworkAclAssociation:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SubnetNetworkAclAssociation"
+    DeletionPolicy: "Retain"
+    Properties:
+      NetworkAclId: "acl-042b299de1912ce75"
+      SubnetId: "subnet-0c019674d4f64da3d"
+  EC2SecurityGroupKM:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "default VPC security group"
+      GroupName: "default"
+      VpcId: "vpc-05541b5346b103f5b"
+      SecurityGroupIngress:
+      - SourceSecurityGroupId: "sg-09a100f905f064728"
+        IpProtocol: "-1"
+        SourceSecurityGroupOwnerId: "932250577438"
+      SecurityGroupEgress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "-1"
+  EC2RouteTableXD:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::RouteTable"
+    DeletionPolicy: "Retain"
+    Properties:
+      VpcId: "vpc-05541b5346b103f5b"
+      Tags:
+      - Value: "emr-spark-bigdata"
+        Key: "Project"
+      - Value: "emr-spark-bigdata-rtb-public"
+        Key: "Name"
+      - Value: "Loc"
+        Key: "Owner"
+      - Value: "lab"
+        Key: "Environment"
+      - Value: "true"
+        Key: "for-use-with-amazon-emr-managed-policies"
+  EC2VPCCidrBlock:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VPCCidrBlock"
+    DeletionPolicy: "Retain"
+    Properties:
+      VpcId: "vpc-05541b5346b103f5b"
+      CidrBlock: "10.0.0.0/16"
+  EC2VPCDHCPOptionsAssociation:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VPCDHCPOptionsAssociation"
+    DeletionPolicy: "Retain"
+    Properties:
+      VpcId: "vpc-05541b5346b103f5b"
+      DhcpOptionsId: "dopt-0e6886ae93880e622"
+  EC2RouteA8:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::Route"
+    DeletionPolicy: "Retain"
+    Properties:
+      GatewayId: "igw-065b5643da6fc36ef"
+      RouteTableId: "rtb-0afd935326a94102d"
+      DestinationCidrBlock: "0.0.0.0/0"
+  EC2VPC:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VPC"
+    DeletionPolicy: "Retain"
+    Properties:
+      CidrBlock: "10.0.0.0/16"
+      EnableDnsSupport: true
+      InstanceTenancy: "default"
+      EnableDnsHostnames: true
+      Tags:
+      - Value: "true"
+        Key: "for-use-with-amazon-emr-managed-policies"
+      - Value: "lab"
+        Key: "Environment"
+      - Value: "emr-spark-bigdata-vpc"
+        Key: "Name"
+      - Value: "emr-spark-bigdata"
+        Key: "Project"
+      - Value: "Loc"
+        Key: "Owner"
+  EC2SecurityGroupEO:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SecurityGroup"
+    DeletionPolicy: "Retain"
+    Properties:
+      GroupDescription: "Slave group for Elastic MapReduce created on 2026-12-23T23:18:28.404Z"
+      GroupName: "ElasticMapReduce-slave"
+      VpcId: "vpc-05541b5346b103f5b"
+      SecurityGroupIngress:
+      - IpProtocol: "tcp"
+        FromPort: 0
+        SourceSecurityGroupId: "sg-00b8d10ca364f170c"
+        ToPort: 65535
+        SourceSecurityGroupOwnerId: "932250577438"
+      - IpProtocol: "tcp"
+        FromPort: 0
+        SourceSecurityGroupId: "sg-01e1174b725a37d12"
+        ToPort: 65535
+        SourceSecurityGroupOwnerId: "932250577438"
+      - IpProtocol: "udp"
+        FromPort: 0
+        SourceSecurityGroupId: "sg-01e1174b725a37d12"
+        ToPort: 65535
+        SourceSecurityGroupOwnerId: "932250577438"
+      - IpProtocol: "udp"
+        FromPort: 0
+        SourceSecurityGroupId: "sg-00b8d10ca364f170c"
+        ToPort: 65535
+        SourceSecurityGroupOwnerId: "932250577438"
+      - IpProtocol: "icmp"
+        FromPort: -1
+        SourceSecurityGroupId: "sg-00b8d10ca364f170c"
+        ToPort: -1
+        SourceSecurityGroupOwnerId: "932250577438"
+      - IpProtocol: "icmp"
+        FromPort: -1
+        SourceSecurityGroupId: "sg-01e1174b725a37d12"
+        ToPort: -1
+        SourceSecurityGroupOwnerId: "932250577438"
+      SecurityGroupEgress:
+      - CidrIp: "0.0.0.0/0"
+        IpProtocol: "-1"
+      Tags:
+      - Value: "true"
+        Key: "for-use-with-amazon-emr-managed-policies"
+  S3BucketPolicyEmrsparkbigdata932250577438:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::S3::BucketPolicy"
+    DeletionPolicy: "Retain"
+    Properties:
+      Bucket: "emr-spark-bigdata-9322-5057-7438"
+      PolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+        - Condition:
+            Bool:
+              aws:SecureTransport: "false"
+          Resource:
+          - "arn:aws:s3:::emr-spark-bigdata-9322-5057-7438"
+          - "arn:aws:s3:::emr-spark-bigdata-9322-5057-7438/*"
+          Action: "s3:*"
+          Effect: "Deny"
+          Principal: "*"
+          Sid: "DenyHTTP"
+  EC2RouteTable:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::RouteTable"
+    DeletionPolicy: "Retain"
+    Properties:
+      VpcId: "vpc-05541b5346b103f5b"
+  EC2InternetGateway:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::InternetGateway"
+    DeletionPolicy: "Retain"
+    Properties:
+      Tags:
+      - Value: "true"
+        Key: "for-use-with-amazon-emr-managed-policies"
+      - Value: "lab"
+        Key: "Environment"
+      - Value: "Loc"
+        Key: "Owner"
+      - Value: "emr-spark-bigdata-igw"
+        Key: "Name"
+      - Value: "emr-spark-bigdata"
+        Key: "Project"
+  EC2SubnetRouteTableAssociation:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::SubnetRouteTableAssociation"
+    DeletionPolicy: "Retain"
+    Properties:
+      RouteTableId: "rtb-0afd935326a94102d"
+      SubnetId: "subnet-0c019674d4f64da3d"
+  EC2NetworkAcl:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::NetworkAcl"
+    DeletionPolicy: "Retain"
+    Properties:
+      VpcId: "vpc-05541b5346b103f5b"
+      Tags: []
+  EC2VPCEndpoint:
+    UpdateReplacePolicy: "Retain"
+    Type: "AWS::EC2::VPCEndpoint"
+    DeletionPolicy: "Retain"
+    Properties:
+      PrivateDnsEnabled: false
+      IpAddressType: "ipv4"
+      ServiceRegion: "us-east-1"
+      DnsOptions:
+        PrivateDnsOnlyForInboundResolverEndpoint: "NotSpecified"
+        PrivateDnsSpecifiedDomains:
+        - "*"
+        DnsRecordIpType: "service-defined"
+        PrivateDnsPreference: "VERIFIED_DOMAINS_ONLY"
+      ResourceConfigurationArn: ""
+      SecurityGroupIds: []
+      SubnetIds: []
+      ServiceNetworkArn: ""
+      VpcId: "vpc-05541b5346b103f5b"
+      RouteTableIds: []
+      ServiceName: "com.amazonaws.us-east-1.s3"
+      PolicyDocument:
+        Version: "2008-10-17"
+        Statement:
+        - Resource: "*"
+          Action: "*"
+          Effect: "Allow"
+          Principal: "*"
+      VpcEndpointType: "Gateway"
+      Tags:
+      - Value: "emr-spark-bigdata"
+        Key: "Project"
+      - Value: "lab"
+        Key: "Environment"
+      - Value: "Loc"
+        Key: "Owner"
+      - Value: "true"
+        Key: "for-use-with-amazon-emr-managed-policies"
+      - Value: "emr-spark-bigdata-vpce-s3"
+        Key: "Name"
